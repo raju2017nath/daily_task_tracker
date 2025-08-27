@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form class="card" action="{{ url_for('add') }}" method="post">
+  <h2>Add Task</h2>
+  <label>Task</label>
+  <input name="title" type="text" required placeholder="What did you do?">
+
+  <div class="row">
+    <div class="col">
+      <label>Date</label>
+      <input name="date" type="date" required value="{{ (date_filter or '') }}">
+    </div>
+    <div class="col">
+      <label>Time</label>
+      <input name="time" type="time" required>
+    </div>
+  </div>
+
+  <label>Notes (optional)</label>
+  <textarea name="notes" rows="2" placeholder="Details…"></textarea>
+
+  <button type="submit">➕ Add</button>
+</form>
+
+<form class="filter" method="get" action="{{ url_for('index') }}">
+  <input type="date" name="date" value="{{ date_filter }}">
+  <button>Filter by Date</button>
+  {% if date_filter %}
+    <a class="link" href="{{ url_for('index') }}">Clear</a>
+  {% endif %}
+</form>
+
+<section class="list">
+  <h2>Tasks{% if date_filter %} — {{ date_filter }}{% endif %}</h2>
+  {% if tasks %}
+    {% for t in tasks %}
+      <article class="item">
+        <div>
+          <div class="title">{{ t.title }}</div>
+          <div class="meta">{{ t.date.strftime("%Y-%m-%d") }} • {{ t.time.strftime("%H:%M") }}</div>
+          {% if t.notes %}<div class="notes">{{ t.notes }}</div>{% endif %}
+        </div>
+        <div class="actions">
+          <a class="btn secondary" href="{{ url_for('edit', task_id=t.id) }}">Edit</a>
+          <form action="{{ url_for('delete', task_id=t.id) }}" method="post" onsubmit="return confirm('Delete this task?');">
+            <button class="btn danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>No tasks yet.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

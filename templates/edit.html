@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card" action="{{ url_for('edit', task_id=task.id) }}" method="post">
+  <h2>Edit Task</h2>
+  <label>Task</label>
+  <input name="title" type="text" required value="{{ task.title }}">
+
+  <div class="row">
+    <div class="col">
+      <label>Date</label>
+      <input name="date" type="date" required value="{{ task.date.strftime('%Y-%m-%d') }}">
+    </div>
+    <div class="col">
+      <label>Time</label>
+      <input name="time" type="time" required value="{{ task.time.strftime('%H:%M') }}">
+    </div>
+  </div>
+
+  <label>Notes</label>
+  <textarea name="notes" rows="2">{{ task.notes or '' }}</textarea>
+
+  <div class="row">
+    <button type="submit">💾 Save</button>
+    <a class="btn secondary" href="{{ url_for('index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
